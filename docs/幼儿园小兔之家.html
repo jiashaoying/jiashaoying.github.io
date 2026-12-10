@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幼儿园小兔之家</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e9f8ec'/%3E%3Cellipse cx='11.5' cy='8' rx='2.3' ry='5' fill='%23fff' stroke='%233a9a6c' stroke-width='1.2'/%3E%3Cellipse cx='20.5' cy='8' rx='2.3' ry='5' fill='%23fff' stroke='%233a9a6c' stroke-width='1.2'/%3E%3Cellipse cx='11.5' cy='8' rx='0.9' ry='3' fill='%23e06a96'/%3E%3Cellipse cx='20.5' cy='8' rx='0.9' ry='3' fill='%23e06a96'/%3E%3Ccircle cx='16' cy='19' r='7.5' fill='%23fff' stroke='%233a9a6c' stroke-width='1.2'/%3E%3Ccircle cx='13.3' cy='18' r='1' fill='%233a423c'/%3E%3Ccircle cx='18.7' cy='18' r='1' fill='%233a423c'/%3E%3Cpath d='M14.6 20.6c.8.8 1.6.8 2.4 0' stroke='%23e06a96' stroke-width='1.1' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16 19.4l-.7.9h1.4z' fill='%23e06a96'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e9f8ec'/%3E%3Cellipse cx='11.5' cy='8' rx='2.3' ry='5' fill='%23fff' stroke='%233a9a6c' stroke-width='1.2'/%3E%3Cellipse cx='20.5' cy='8' rx='2.3' ry='5' fill='%23fff' stroke='%233a9a6c' stroke-width='1.2'/%3E%3Cellipse cx='11.5' cy='8' rx='0.9' ry='3' fill='%23e9f8ec'/%3E%3Cellipse cx='20.5' cy='8' rx='0.9' ry='3' fill='%23e06a96'/%3E%3Ccircle cx='16' cy='19' r='7.5' fill='%23fff' stroke='%233a9a6c' stroke-width='1.2'/%3E%3Ccircle cx='13.3' cy='18' r='1' fill='%233a423c'/%3E%3Ccircle cx='18.7' cy='18' r='1' fill='%233a423c'/%3E%3Cpath d='M14.6 20.6c.8.8 1.6.8 2.4 0' stroke='%23e06a96' stroke-width='1.1' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16 19.4l-.7.9h1.4z' fill='%23e06a96'/%3E%3C/svg%3E">
+<!--
+设计判断：
+基调：卡通绘本风。整页像一本摊开的图画书：通栏封面插画、蜡笔质感的虚线相框、楷体故事字。
+明暗：浅色。主色薄荷绿（草地），强调色草莓粉（糖果的甜），柠檬黄只作小点缀。
+构图记忆点：页顶通栏"甜甜屋"绘本封面，草莓屋顶下两只小兔依偎；标题下方紧跟"听一听"朗读卡。
+背景处理：天空蓝到嫩草绿的极淡轻渐变，云朵感留白，无噪声无网格，文字区干净。
+-->
+<style>
+  :root {
+    --ink: #3a423c;
+    --ink-soft: #6b7a70;
+    --mint: #3a9a6c;
+    --mint-deep: #237a52;
+    --berry: #e06a96;
+    --berry-deep: #c04f7c;
+    --lemon: #f6c94a;
+    --sky: #dff3fb;
+    --grass: #e9f8ec;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--sky) 0%, var(--grass) 100%);
+    background-attachment: fixed;
+    line-height: 27px;
+    font-size: 16px;
+  }
+  .cover {
+    width: 100%;
+    background: #bfe6f5;
+  }
+  .cover [data-image-region] {
+    margin: 0;
+  }
+  .cover img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(52svh, 440px);
+    margin-inline: auto;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 14px 22px 48px;
+  }
+  h1 {
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 39px;
+    color: var(--mint-deep);
+    margin: 0 0 8px;
+  }
+  .lead {
+    margin: 0 0 24px;
+    color: var(--ink-soft);
+  }
+  .card {
+    background: var(--card);
+    border: 2px dashed rgba(58, 154, 108, 0.35);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--mint);
+    margin: 0 0 16px;
+  }
+  .listen {
+    background: #fff;
+    border: 2px dashed rgba(224, 106, 150, 0.45);
+  }
+  .listen-title {
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--berry-deep);
+    margin: 0 0 10px;
+  }
+  .listen audio {
+    width: 100%;
+    max-width: 100%;
+    height: 44px;
+  }
+  .listen-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink-soft);
+  }
+  .buddy {
+    margin-bottom: 24px;
+  }
+  .buddy:last-child {
+    margin-bottom: 0;
+  }
+  .buddy [data-image-region] {
+    margin: 0 0 12px;
+  }
+  .buddy img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 16px;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 14px rgba(58, 154, 108, 0.14);
+  }
+  .buddy h3 {
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 34px;
+    color: var(--berry-deep);
+    margin: 0 0 4px;
+  }
+  .buddy p {
+    margin: 0;
+  }
+  .promise-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .promise-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .promise-list li:last-child {
+    margin-bottom: 0;
+  }
+  .promise-list .icon {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #eaf6ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .promise-list .icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .promise-list strong {
+    font-weight: 500;
+  }
+  .promise-list .desc {
+    color: var(--ink-soft);
+  }
+  .wish {
+    background: linear-gradient(135deg, #fdeef4 0%, #fdf3e2 100%);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .wish p {
+    margin: 0;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+    font-size: 18px;
+    line-height: 30px;
+    color: var(--berry-deep);
+  }
+  .wish .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lemon);
+    margin: 0 6px;
+    vertical-align: middle;
+  }
+  .sign {
+    text-align: center;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body data-visualization-style="family-care">
+
+<div class="cover" data-image-unit data-image-state="available">
+  <div data-image-region>
+    <img src="https://mdn.alipayobjects.com/afts/file/BTzQS5-7BjwAAAAAgCAAAAgAevFOAQFr"
+         alt="绘本插画：小雪球和黑珍珠依偎在草莓屋顶的甜甜屋前" fetchpriority="high">
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>我们的兔子乐园</h1>
+  <p class="lead">我们幼儿园有一个小兔之家，里面住着两只可爱的小兔子。我们仔细观察它们，开动小脑筋，给它们取了好听的名字。</p>
+
+  <section class="card listen">
+    <p class="listen-title">🎧 听一听 · 小兔之家的故事</p>
+    <audio controls preload="metadata">
+      <source src="https://younghero-1252066070.cos.ap-shanghai.myqcloud.com/sweet_house_rabbit_paradise.mp3" type="audio/mpeg">
+      您的浏览器不支持音频播放，请下载 <a href="https://younghero-1252066070.cos.ap-shanghai.myqcloud.com/sweet_house_rabbit_paradise.mp3">朗读音频</a> 收听。
+    </audio>
+    <p class="listen-note">点播放键就能听完整朗读：小雪球、黑珍珠与甜甜屋的故事。</p>
+  </section>
+
+  <section class="card">
+    <h2>我们的小伙伴</h2>
+
+    <div class="buddy" data-image-unit data-image-state="available">
+      <div data-image-region>
+        <img src="https://mdn.alipayobjects.com/afts/file/vPDYQLlY0L0AAAAAgBAAAAgAevFOAQFr"
+             alt="绘本插画：雪白雪白的小兔小雪球" loading="lazy" decoding="async">
+      </div>
+      <h3>小雪球</h3>
+      <p>小白兔叫小雪球，它雪白雪白的，像圆滚滚的小雪球。</p>
+    </div>
+
+    <div class="buddy" data-image-unit data-image-state="available">
+      <div data-image-region>
+        <img src="https://mdn.alipayobjects.com/afts/file/C4aWRrOep-EAAAAAgCAAAAgAevFOAQFr"
+             alt="绘本插画：毛色乌黑发亮的小兔黑珍珠" loading="lazy" decoding="async">
+      </div>
+      <h3>黑珍珠</h3>
+      <p>小黑兔叫黑珍珠，它的毛黑得发亮，像一颗闪闪的黑珍珠。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>兔窝的名字：甜甜屋</h2>
+    <p>我们还给兔窝取名叫<strong>甜甜屋</strong>。希望这里像糖果一样，五颜六色，甜甜蜜蜜，充满快乐。</p>
+  </section>
+
+  <section class="card">
+    <h2>我们的约定</h2>
+    <ul class="promise-list">
+      <li>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M10.5 1.5 14.5 5.5 6 14a1.6 1.6 0 0 1-2.3 0l-0.7-0.7a1.6 1.6 0 0 1 0-2.3Z" fill="#3a9a6c"/><path d="M12.2 1 15 3.8 13.2 5.6 10.4 2.8Z" fill="#e06a96"/></svg>
+        </span>
+        <span><strong>好好喂食</strong><br><span class="desc">每天给小雪球和黑珍珠准备新鲜的食物和水。</span></span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="6.6" y="1.5" width="2.8" height="8" rx="1.2" fill="#3a9a6c"/><path d="M4 11h8l-1.2 3.5H5.2Z" fill="#f6c94a"/></svg>
+        </span>
+        <span><strong>打扫兔窝</strong><br><span class="desc">轮流把甜甜屋收拾得干干净净，让小兔子住得舒舒服服。</span></span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M8 13.6C5 11.4 2 9 2 6.2 2 4.4 3.4 3 5.2 3 6.2 3 7.3 3.5 8 4.4 8.7 3.5 9.8 3 10.8 3 12.6 3 14 4.4 14 6.2c0 2.8-3 5.2-6 7.4Z" fill="#e06a96"/></svg>
+        </span>
+        <span><strong>轻轻爱护</strong><br><span class="desc">摸小兔子时动作轻轻的，不追不吓，做它们信赖的好朋友。</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="wish">
+    <p>愿小雪球和黑珍珠<span class="dot" aria-hidden="true"></span>在甜甜屋里快乐成长</p>
+  </div>
+
+  <p class="sign">—— 这就是我们充满爱的兔子乐园 ——</p>
+</div>
+
+</body>
+</html>
